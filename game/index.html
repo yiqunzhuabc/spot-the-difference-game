@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Spot the Difference — Six Scenes</title>
+<title>Spot the Difference — Eight Scenes</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   :root{
@@ -119,7 +119,7 @@
 <div class="wrap">
   <header>
     <h1>Spot the Difference</h1>
-    <div class="sub">Two pictures, a handful of sneaky changes. Find them all!</div>
+    <div class="sub">Eight scenes, sneaky changes, combo streaks. Find them all!</div>
   </header>
 
   <div class="hud">
@@ -143,7 +143,7 @@
   </div>
 
   <footer>Click or tap either picture where something differs.<br>
-  Right click-free, penalty-aware: a wrong tap costs 50 points and breaks your combo.</footer>
+  Wrong tap: −50 and combo breaks. Keys: H = hint, R = restart. 8 scenes, 51 differences.</footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -289,6 +289,27 @@ function drawShape(it){
       <ellipse cx="-12" cy="9" rx="11" ry="8" fill="${c2}" transform="rotate(24 -12 9)"/>
       <ellipse cx="12" cy="9" rx="11" ry="8" fill="${c2}" transform="rotate(-24 12 9)"/>
       <rect x="-3" y="-15" width="6" height="30" rx="3" fill="#33304d"/></g>`;
+    case "snowman": return `<g ${t}><circle cy="18" r="24" fill="#ffffff"/><circle cy="-16" r="16" fill="#ffffff"/>
+      <circle cx="-5" cy="-19" r="2.4" fill="#222"/><circle cx="5" cy="-19" r="2.4" fill="#222"/>
+      <polygon points="0,-16 16,-13 0,-11" fill="#ff8c42"/>
+      <rect x="-13" y="-38" width="26" height="7" rx="3" fill="${c}"/><rect x="-8" y="-52" width="16" height="16" rx="3" fill="${c}"/>
+      <rect x="-14" y="-6" width="28" height="7" rx="3.5" fill="${c2}"/>
+      <circle cy="10" r="3" fill="#222"/><circle cy="22" r="3" fill="#222"/></g>`;
+    case "lantern": return `<g ${t}><line x1="0" y1="-44" x2="0" y2="-30" stroke="#6b4226" stroke-width="3"/>
+      <ellipse cy="0" rx="22" ry="28" fill="${c}"/>
+      <path d="M-22 0 Q0 10 22 0 M-18 -18 Q0 -8 18 -18 M-18 18 Q0 8 18 18" stroke="${c2}" stroke-width="3" fill="none"/>
+      <rect x="-9" y="-33" width="18" height="6" rx="2" fill="#ffd166"/>
+      <line x1="0" y1="28" x2="0" y2="44" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/></g>`;
+    case "pumpkin": return `<g ${t}><ellipse rx="28" ry="22" fill="${c}"/>
+      <ellipse rx="16" ry="22" fill="none" stroke="${c2}" stroke-width="3"/>
+      <rect x="-4" y="-30" width="8" height="12" rx="3" fill="#2e7a3d"/>
+      <polygon points="-14,-6 -6,-6 -10,2" fill="#3a2400"/><polygon points="6,-6 14,-6 10,2" fill="#3a2400"/>
+      <path d="M-14 8 Q0 18 14 8 L10 14 Q0 20 -10 14Z" fill="#3a2400"/></g>`;
+    case "tent": return `<g ${t}><polygon points="0,-42 44,30 -44,30" fill="${c}"/>
+      <polygon points="0,-42 18,30 -18,30" fill="${c2}"/>
+      <polygon points="0,-12 13,30 -13,30" fill="#2c2440"/>
+      <line x1="0" y1="-42" x2="0" y2="-56" stroke="#6b4226" stroke-width="3"/>
+      <polygon points="0,-56 18,-50 0,-44" fill="#ff5470"/></g>`;
     default: return `<g ${t}><circle r="16" fill="${c}"/></g>`;
   }
 }
@@ -441,6 +462,56 @@ const LEVELS = [
     {i:9,type:"scale",s:1.5},                     /* heart bigger */
     {i:10,type:"color",c:"#ff5e8a"},              /* mug pink */
     {i:12,type:"hide"},                           /* nebula cloud gone */
+  ]},
+{ name:"Snowy Village", bg:["#bfe3ff","#eef9ff"], ground:"#ffffff", groundY:228,
+  items:[
+    {k:"moon",x:52,y:50,c:"#ffe9a3",s:.85},
+    {k:"cloud",x:180,y:46,c:"#ffffff"},
+    {k:"cloud",x:322,y:64,c:"#ffffff",s:.8},
+    {k:"house",x:84,y:188,c:"#ffe3b3",c2:"#b03a2e"},
+    {k:"house",x:316,y:194,c:"#d6ecff",c2:"#4a6fa5",s:.9},
+    {k:"pine",x:196,y:186,c:"#1f7a4d"},
+    {k:"pine",x:248,y:200,c:"#27965f",s:.8},
+    {k:"snowman",x:150,y:248,c:"#333a68",c2:"#ff5470"},
+    {k:"lamp",x:272,y:242,c:"#ffd166"},
+    {k:"star",x:124,y:96,c:"#ffffff",s:.45},
+    {k:"star",x:286,y:104,c:"#fff3b0",s:.5},
+    {k:"bird",x:224,y:112,c:"#e4572e",c2:"#b03a1e",s:.85},
+  ],
+  diffs:[
+    {i:3,type:"color",c2:"#2e9e5b"},
+    {i:5,type:"scale",s:1.22},
+    {i:7,type:"color",c2:"#2fb3d8"},
+    {i:8,type:"color",c:"#8a93b8"},
+    {i:9,type:"hide"},
+    {i:11,type:"move",dx:-42,dy:18},
+    {i:4,type:"color",c:"#ffd6e8"},
+  ]},
+{ name:"Lantern Festival", bg:["#1b1035","#3a1c5e"], ground:"#241447", groundY:254,
+  items:[
+    {k:"moon",x:356,y:48,c:"#ffe9a3",s:.9},
+    {k:"lantern",x:64,y:96,c:"#ff5470",c2:"#ffd166"},
+    {k:"lantern",x:140,y:72,c:"#ffb340",c2:"#ff5470",s:.9},
+    {k:"lantern",x:218,y:98,c:"#ff5e8a",c2:"#ffd166"},
+    {k:"lantern",x:298,y:70,c:"#3ddc97",c2:"#ffd166",s:.88},
+    {k:"tent",x:104,y:214,c:"#e4572e",c2:"#ffd166"},
+    {k:"tent",x:300,y:220,c:"#4a90d9",c2:"#bfe8ff",s:.9},
+    {k:"pumpkin",x:200,y:254,c:"#ff8c42",c2:"#e4572e"},
+    {k:"star",x:52,y:180,c:"#fff3b0",s:.45},
+    {k:"star",x:356,y:168,c:"#ffffff",s:.5},
+    {k:"heart",x:204,y:168,c:"#ff5e8a",s:.75},
+    {k:"cup",x:152,y:262,c:"#ffd166",c2:"#8a5a33",s:.85},
+    {k:"book",x:256,y:262,c:"#9b6bff",c2:"#6c3fd4",s:.85},
+  ],
+  diffs:[
+    {i:1,type:"color",c:"#2fb3d8"},
+    {i:3,type:"move",dx:34,dy:20},
+    {i:5,type:"color",c:"#2e9e5b"},
+    {i:7,type:"scale",s:1.35},
+    {i:8,type:"hide"},
+    {i:10,type:"color",c:"#ffd166"},
+    {i:12,type:"color",c:"#ff5470"},
+    {i:0,type:"scale",s:.72},
   ]},
 ];
 
@@ -601,7 +672,7 @@ function finishLevel(){
   levelDone = true;
   const secs = (Date.now() - levelStart) / 1000;
   const bonus = Math.max(0, Math.round((150 - secs) * 2));
-  score += bonus; sfx.win(); render();
+  score += bonus; sfx.win(); render(); confetti();
   const last = levelIdx === LEVELS.length - 1;
   if (last){ gameDone = true; clearInterval(timerId); render(); }
   $("modalEmoji").textContent = last ? "🏆" : "🎉";
@@ -637,6 +708,22 @@ function useHint(){
   toast("Hint used — −30");
 }
 
+
+function confetti(){
+  for (let i=0;i<70;i++){
+    const d=document.createElement("div");
+    d.textContent=["🎉","⭐","🎊","✨"][i%4];
+    d.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-40px;font-size:${16+Math.random()*18}px;z-index:70;pointer-events:none;transition:transform ${1.4+Math.random()}s ease-in,opacity 1.8s;`;
+    document.body.appendChild(d);
+    requestAnimationFrame(()=>{ d.style.transform=`translateY(110vh) rotate(${Math.random()*540-270}deg)`; d.style.opacity="0"; });
+    setTimeout(()=>d.remove(),2600);
+  }
+}
+document.addEventListener("keydown",ev=>{
+  if (ev.key==="h"||ev.key==="H") useHint();
+  if (ev.key==="r"||ev.key==="R") newGame();
+});
+
 $("sceneL").addEventListener("pointerdown", ev => handleTap("L", ev));
 $("sceneR").addEventListener("pointerdown", ev => handleTap("R", ev));
 $("hintBtn").addEventListener("click", useHint);
@@ -656,8 +743,8 @@ $("nextBtn").addEventListener("click", () => {
 const shotMode = new URLSearchParams(location.search).get("shot");
 const SHOTS = {
   start: { level:0, found:[0,1],    score:225, combo:2, time:"0:42" },
-  play:  { level:2, found:[0,1,3],  score:350, combo:3, time:"1:18" },
-  end:   { level:5, found:[0,1,3,4],score:600, combo:4, time:"2:05" },
+  play:  { level:6, found:[0,1,3],  score:850, combo:3, time:"3:18" },
+  end:   { level:7, found:[0,1,3,4],score:1400, combo:4, time:"4:05" },
 };
 if (SHOTS[shotMode]){
   const s = SHOTS[shotMode];
